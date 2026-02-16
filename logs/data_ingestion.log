@@ -1,0 +1,14 @@
+2026-02-15 22:20:51,745 - data_ingestion - DEBUG - Parameters retrieved from params.yaml
+2026-02-15 22:20:51,746 - data_ingestion - ERROR - Failed to complete the data ingestion process: 'NoneType' object is not subscriptable
+2026-02-15 22:22:35,797 - data_ingestion - DEBUG - Parameters retrieved from params.yaml
+2026-02-15 22:22:35,798 - data_ingestion - ERROR - Failed to complete the data ingestion process: 'NoneType' object is not subscriptable
+2026-02-15 22:22:48,296 - data_ingestion - DEBUG - Parameters retrieved from params.yaml
+2026-02-15 22:22:48,296 - data_ingestion - ERROR - Failed to complete the data ingestion process: 'NoneType' object is not subscriptable
+2026-02-15 22:28:06,401 - data_ingestion - DEBUG - Parameters retrieved from params.yaml
+2026-02-15 22:28:06,438 - data_ingestion - DEBUG - Data loaded from data/hour.csv
+2026-02-15 22:28:06,455 - data_ingestion - DEBUG - Data preprocessing completed
+2026-02-15 22:28:06,584 - data_ingestion - DEBUG - Train and test data saved to ./data/raw
+2026-02-15 22:28:41,229 - data_ingestion - DEBUG - Parameters retrieved from params.yaml
+2026-02-15 22:28:41,270 - data_ingestion - DEBUG - Data loaded from data/hour.csv
+2026-02-15 22:28:41,284 - data_ingestion - DEBUG - Data preprocessing completed
+2026-02-15 22:28:41,411 - data_ingestion - DEBUG - Train and test data saved to ./data/raw

@@ -1,0 +1,6 @@
+2026-02-15 23:11:07,327 - model_building - DEBUG - Parameters retrieved from params.yaml
+2026-02-15 23:11:07,349 - model_building - DEBUG - Data loaded from ./data/processed/train.csv with shape (13903, 12)
+2026-02-15 23:11:07,352 - model_building - DEBUG - Initializing XGBRegressor model with parameters: {'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.8, 'colsample_bytree': 0.7, 'random_state': 42}
+2026-02-15 23:11:07,353 - model_building - DEBUG - Model training started with 13903 samples
+2026-02-15 23:11:07,546 - model_building - DEBUG - Model training completed
+2026-02-15 23:11:07,550 - model_building - DEBUG - Model saved to models/model.pkl

@@ -3,10 +3,10 @@ import numpy as np
 import pandas as pd
 import pickle
 import json
-from sklearn.metrics import accuracy_score, precision_score, recall_score, roc_auc_score
+from sklearn.metrics import mean_absolute_error
 import logging
 import yaml
-from dvclive import Live
+
 
 # Ensure the "logs" directory exists
 log_dir = 'logs'
@@ -79,10 +79,10 @@ def evaluate_model(xgb, X_test: np.ndarray, y_test: np.ndarray) -> dict:
     try:
         y_pred = xgb.predict(X_test)
 
-        mean_absolute_error = mean_absolute_error(y_test, y_pred)
+        mae = mean_absolute_error(y_test, y_pred)
  
         metrics_dict = {
-            'mean_absolute_error': mean_absolute_error
+            'mean_absolute_error': mae
         }
         logger.debug('Model evaluation metrics calculated')
         return metrics_dict
@@ -105,7 +105,7 @@ def save_metrics(metrics: dict, file_path: str) -> None:
 
 def main():
     try:
-        params = load_params(params_path='params.yaml')
+        #params = load_params(params_path='params.yaml')
         xgb = load_model('./models/model.pkl')
         test_data = load_data('./data/processed/test.csv')
         
