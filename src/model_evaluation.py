@@ -3,121 +3,81 @@ import numpy as np
 import pandas as pd
 import pickle
 import json
-from sklearn.metrics import accuracy_score, precision_score, recall_score, roc_auc_score
-import logging
-import yaml
-from dvclive import Live
+from sklearn.metrics import mean_absolute_error
+from src.utils import setup_logger, load_params 
 
-# Ensure the "logs" directory exists
-log_dir = 'logs'
-os.makedirs(log_dir, exist_ok=True)
 
-# logging configuration
-logger = logging.getLogger('model_evaluation')
-logger.setLevel('DEBUG')
-
-console_handler = logging.StreamHandler()
-console_handler.setLevel('DEBUG')
-
-log_file_path = os.path.join(log_dir, 'model_evaluation.log')
-file_handler = logging.FileHandler(log_file_path)
-file_handler.setLevel('DEBUG')
-
-formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-console_handler.setFormatter(formatter)
-file_handler.setFormatter(formatter)
-
-logger.addHandler(console_handler)
-logger.addHandler(file_handler)
-
-def load_params(params_path: str) -> dict:
-    """Load parameters from a YAML file."""
-    try:
-        with open(params_path, 'r') as file:
-            params = yaml.safe_load(file)
-        logger.debug('Parameters retrieved from %s', params_path)
-        return params
-    except FileNotFoundError:
-        logger.error('File not found: %s', params_path)
-        raise
-    except yaml.YAMLError as e:
-        logger.error('YAML error: %s', e)
-        raise
-    except Exception as e:
-        logger.error('Unexpected error: %s', e)
-        raise
+logger = setup_logger('model_evaluation', 'model_evaluation.log')
 
 def load_model(file_path: str):
-    """Load the trained model from a file."""
+    """Load the trained model artifact"""
     try:
         with open(file_path, 'rb') as file:
             model = pickle.load(file)
-        logger.debug('Model loaded from %s', file_path)
+        logger.info(f'Model loaded successfully from {file_path}')
         return model
-    except FileNotFoundError:
-        logger.error('File not found: %s', file_path)
-        raise
     except Exception as e:
-        logger.error('Unexpected error occurred while loading the model: %s', e)
+        logger.error(f'Error loading model: {e}')
         raise
 
 def load_data(file_path: str) -> pd.DataFrame:
-    """Load data from a CSV file."""
+    """Load the processed test data"""
     try:
         df = pd.read_csv(file_path)
-        logger.debug('Data loaded from %s', file_path)
+        logger.info(f'Test data loaded from {file_path}')
         return df
-    except pd.errors.ParserError as e:
-        logger.error('Failed to parse the CSV file: %s', e)
-        raise
     except Exception as e:
-        logger.error('Unexpected error occurred while loading the data: %s', e)
+        logger.error(f'Error loading test data: {e}')
         raise
 
-def evaluate_model(xgb, X_test: np.ndarray, y_test: np.ndarray) -> dict:
-    """Evaluate the model and return the evaluation metrics."""
+def evaluate_model(model, X_test: np.ndarray, y_test: np.ndarray) -> dict:
+    """
+    Calculate metrics
+    """
     try:
-        y_pred = xgb.predict(X_test)
-
-        mean_absolute_error = mean_absolute_error(y_test, y_pred)
- 
+        y_pred = model.predict(X_test)
+        mae = mean_absolute_error(y_test, y_pred)
+        
         metrics_dict = {
-            'mean_absolute_error': mean_absolute_error
+            'mean_absolute_error': float(mae)
         }
-        logger.debug('Model evaluation metrics calculated')
+        logger.info(f'Evaluation complete. MAE: {mae:.4f}')
         return metrics_dict
     except Exception as e:
-        logger.error('Error during model evaluation: %s', e)
+        logger.error(f'Error during model evaluation: {e}')
         raise
 
 def save_metrics(metrics: dict, file_path: str) -> None:
-    """Save the evaluation metrics to a JSON file."""
+    """Save metrics to JSON"""
     try:
-        # Ensure the directory exists
         os.makedirs(os.path.dirname(file_path), exist_ok=True)
-
         with open(file_path, 'w') as file:
             json.dump(metrics, file, indent=4)
-        logger.debug('Metrics saved to %s', file_path)
+        logger.info(f'Metrics saved to {file_path}')
     except Exception as e:
-        logger.error('Error occurred while saving the metrics: %s', e)
+        logger.error(f'Error saving metrics: {e}')
         raise
 
 def main():
     try:
-        params = load_params(params_path='params.yaml')
-        xgb = load_model('./models/model.pkl')
+       # load params
+        params = load_params('params.yaml')
+        target_col = params['feature_engineering']['target']
+        
+        # Load model
+        model = load_model('./models/model.pkl')
         test_data = load_data('./data/processed/test.csv')
         
-        X_test = test_data.iloc[:, :-1].values
-        y_test = test_data.iloc[:, -1].values
+        X_test = test_data.drop(columns=[target_col]).values
+        y_test = test_data[target_col].values
 
-        metrics = evaluate_model(xgb, X_test, y_test)
-
+        # calculate metrics - mae
+        metrics = evaluate_model(model, X_test, y_test)
+        
         save_metrics(metrics, 'reports/metrics.json')
+        
     except Exception as e:
-        logger.error('Failed to complete the model evaluation process: %s', e)
-        print(f"Error: {e}")
+        logger.critical(f'Model evaluation pipeline failed: {e}')
 
 if __name__ == '__main__':
     main()

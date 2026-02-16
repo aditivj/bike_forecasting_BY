@@ -1,0 +1,45 @@
+2026-02-15 22:30:33,243 - feature_engineering - ERROR - Failed to complete the feature engineering process: name 'load_params' is not defined
+2026-02-15 22:30:55,548 - feature_engineering - DEBUG - Parameters retrieved from params.yaml
+2026-02-15 22:30:55,548 - feature_engineering - ERROR - Unexpected error occurred while loading the data: [Errno 2] No such file or directory: './data/interim/train.csv'
+2026-02-15 22:30:55,549 - feature_engineering - ERROR - Failed to complete the feature engineering process: [Errno 2] No such file or directory: './data/interim/train.csv'
+2026-02-15 22:31:28,364 - feature_engineering - DEBUG - Parameters retrieved from params.yaml
+2026-02-15 22:31:28,365 - feature_engineering - ERROR - Unexpected error occurred while loading the data: [Errno 2] No such file or directory: './data/interim/train.csv'
+2026-02-15 22:31:28,365 - feature_engineering - ERROR - Failed to complete the feature engineering process: [Errno 2] No such file or directory: './data/interim/train.csv'
+2026-02-15 22:31:36,540 - feature_engineering - DEBUG - Parameters retrieved from params.yaml
+2026-02-15 22:31:36,582 - feature_engineering - DEBUG - Data loaded and NaNs filled from ./data/raw/train.csv
+2026-02-15 22:31:36,593 - feature_engineering - DEBUG - Data loaded and NaNs filled from ./data/raw/test.csv
+2026-02-15 22:31:36,593 - feature_engineering - ERROR - Error during Feature Engineering: name 'cols_to_delete' is not defined
+2026-02-15 22:31:36,593 - feature_engineering - ERROR - Failed to complete the feature engineering process: name 'cols_to_delete' is not defined
+2026-02-15 22:33:38,847 - feature_engineering - DEBUG - Parameters retrieved from params.yaml
+2026-02-15 22:33:38,885 - feature_engineering - DEBUG - Data loaded and NaNs filled from ./data/raw/train.csv
+2026-02-15 22:33:38,894 - feature_engineering - DEBUG - Data loaded and NaNs filled from ./data/raw/test.csv
+2026-02-15 22:33:38,894 - feature_engineering - ERROR - Error during Feature Engineering: name 'cols_to_delete' is not defined
+2026-02-15 22:33:38,895 - feature_engineering - ERROR - Failed to complete the feature engineering process: name 'cols_to_delete' is not defined
+2026-02-15 22:34:45,171 - feature_engineering - DEBUG - Data loaded from ./data/raw/train.csv
+2026-02-15 22:34:45,180 - feature_engineering - DEBUG - Data loaded from ./data/raw/test.csv
+2026-02-15 22:34:45,182 - feature_engineering - DEBUG - Parameters retrieved from params.yaml
+2026-02-15 22:34:45,191 - feature_engineering - DEBUG - Data Leaking Features dropped
+2026-02-15 22:34:45,317 - feature_engineering - DEBUG - Data saved to ./data/processed/train.csv
+2026-02-15 22:34:45,348 - feature_engineering - DEBUG - Data saved to ./data/processed/test.csv
+2026-02-16 16:48:58,260 - feature_engineering - INFO - Data loaded for engineering from ./data/raw/train.csv
+2026-02-16 16:48:58,265 - feature_engineering - INFO - Data loaded for engineering from ./data/raw/test.csv
+2026-02-16 16:48:58,276 - feature_engineering - DEBUG - Feature engineering complete. Features used: ['season', 'yr', 'mnth', 'hr', 'holiday', 'weekday', 'workingday', 'weathersit', 'temp', 'atemp', 'hum', 'windspeed']
+2026-02-16 16:48:58,408 - feature_engineering - INFO - Processed data saved to ./data/processed/train.csv
+2026-02-16 16:48:58,441 - feature_engineering - INFO - Processed data saved to ./data/processed/test.csv
+2026-02-16 16:59:40,887 - feature_engineering - INFO - Data loaded for engineering from ./data/raw/train.csv
+2026-02-16 16:59:40,893 - feature_engineering - INFO - Data loaded for engineering from ./data/raw/test.csv
+2026-02-16 16:59:40,902 - feature_engineering - DEBUG - Feature engineering complete. Features used: ['season', 'yr', 'mnth', 'hr', 'holiday', 'weekday', 'workingday', 'weathersit', 'temp', 'atemp', 'hum', 'windspeed']
+2026-02-16 16:59:41,028 - feature_engineering - INFO - Processed data saved to ./data/processed/train.csv
+2026-02-16 16:59:41,062 - feature_engineering - INFO - Processed data saved to ./data/processed/test.csv
+2026-02-16 17:36:33,959 - feature_engineering - DEBUG - Feature engineering complete. Features used: ['season', 'hr', 'temp']
+2026-02-16 17:36:33,961 - feature_engineering - DEBUG - Feature engineering complete. Features used: ['season', 'hr', 'temp']
+2026-02-16 17:50:30,691 - feature_engineering - INFO - Data loaded for engineering from ./data/raw/train.csv
+2026-02-16 17:50:30,694 - feature_engineering - INFO - Data loaded for engineering from ./data/raw/test.csv
+2026-02-16 17:50:30,698 - feature_engineering - DEBUG - Feature engineering complete. Features used: ['season', 'yr', 'mnth', 'hr', 'holiday', 'weekday', 'workingday', 'weathersit', 'temp', 'atemp', 'hum', 'windspeed']
+2026-02-16 17:50:30,824 - feature_engineering - INFO - Processed data saved to ./data/processed/train.csv
+2026-02-16 17:50:30,856 - feature_engineering - INFO - Processed data saved to ./data/processed/test.csv
+2026-02-16 17:58:39,907 - feature_engineering - INFO - Data loaded for engineering from ./data/raw/train.csv
+2026-02-16 17:58:39,911 - feature_engineering - INFO - Data loaded for engineering from ./data/raw/test.csv
+2026-02-16 17:58:39,915 - feature_engineering - DEBUG - Feature engineering complete. Features used: ['season', 'yr', 'mnth', 'hr', 'holiday', 'weekday', 'workingday', 'weathersit', 'temp', 'atemp', 'hum', 'windspeed']
+2026-02-16 17:58:40,039 - feature_engineering - INFO - Processed data saved to ./data/processed/train.csv
+2026-02-16 17:58:40,081 - feature_engineering - INFO - Processed data saved to ./data/processed/test.csv

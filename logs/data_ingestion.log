@@ -1,0 +1,30 @@
+2026-02-15 22:20:51,745 - data_ingestion - DEBUG - Parameters retrieved from params.yaml
+2026-02-15 22:20:51,746 - data_ingestion - ERROR - Failed to complete the data ingestion process: 'NoneType' object is not subscriptable
+2026-02-15 22:22:35,797 - data_ingestion - DEBUG - Parameters retrieved from params.yaml
+2026-02-15 22:22:35,798 - data_ingestion - ERROR - Failed to complete the data ingestion process: 'NoneType' object is not subscriptable
+2026-02-15 22:22:48,296 - data_ingestion - DEBUG - Parameters retrieved from params.yaml
+2026-02-15 22:22:48,296 - data_ingestion - ERROR - Failed to complete the data ingestion process: 'NoneType' object is not subscriptable
+2026-02-15 22:28:06,401 - data_ingestion - DEBUG - Parameters retrieved from params.yaml
+2026-02-15 22:28:06,438 - data_ingestion - DEBUG - Data loaded from data/hour.csv
+2026-02-15 22:28:06,455 - data_ingestion - DEBUG - Data preprocessing completed
+2026-02-15 22:28:06,584 - data_ingestion - DEBUG - Train and test data saved to ./data/raw
+2026-02-15 22:28:41,229 - data_ingestion - DEBUG - Parameters retrieved from params.yaml
+2026-02-15 22:28:41,270 - data_ingestion - DEBUG - Data loaded from data/hour.csv
+2026-02-15 22:28:41,284 - data_ingestion - DEBUG - Data preprocessing completed
+2026-02-15 22:28:41,411 - data_ingestion - DEBUG - Train and test data saved to ./data/raw
+2026-02-16 16:18:56,783 - data_ingestion - DEBUG - Parameters retrieved from params.yaml
+2026-02-16 16:18:56,784 - data_ingestion - ERROR - Failed to complete the data ingestion process: 'data_path'
+2026-02-16 16:22:47,339 - data_ingestion - DEBUG - Parameters retrieved from params.yaml
+2026-02-16 16:22:47,339 - data_ingestion - ERROR - Failed to complete the data ingestion process: 'data_path'
+2026-02-16 16:28:09,999 - data_ingestion - ERROR - Failed to complete the data ingestion process: load_params() got an unexpected keyword argument 'params_path'
+2026-02-16 16:35:38,547 - data_ingestion - ERROR - Failed to complete the data ingestion process: load_params() got an unexpected keyword argument 'params_path'
+2026-02-16 16:39:51,562 - data_ingestion - INFO - Data loaded successfully from data/hour.csv
+2026-02-16 16:39:51,675 - data_ingestion - INFO - Data saved to ./data/raw
+2026-02-16 16:48:21,336 - data_ingestion - INFO - Data loaded successfully from data/hour.csv
+2026-02-16 16:48:21,453 - data_ingestion - INFO - Data saved to ./data/raw
+2026-02-16 16:59:24,421 - data_ingestion - INFO - Data loaded successfully from data/hour.csv
+2026-02-16 16:59:24,560 - data_ingestion - INFO - Data saved to ./data/raw
+2026-02-16 17:50:30,547 - data_ingestion - INFO - Data loaded successfully from data/hour.csv
+2026-02-16 17:50:30,677 - data_ingestion - INFO - Data saved to ./data/raw
+2026-02-16 17:58:39,768 - data_ingestion - INFO - Data loaded successfully from data/hour.csv
+2026-02-16 17:58:39,892 - data_ingestion - INFO - Data saved to ./data/raw

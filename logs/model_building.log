@@ -1,0 +1,60 @@
+2026-02-15 23:11:07,327 - model_building - DEBUG - Parameters retrieved from params.yaml
+2026-02-15 23:11:07,349 - model_building - DEBUG - Data loaded from ./data/processed/train.csv with shape (13903, 12)
+2026-02-15 23:11:07,352 - model_building - DEBUG - Initializing XGBRegressor model with parameters: {'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.8, 'colsample_bytree': 0.7, 'random_state': 42}
+2026-02-15 23:11:07,353 - model_building - DEBUG - Model training started with 13903 samples
+2026-02-15 23:11:07,546 - model_building - DEBUG - Model training completed
+2026-02-15 23:11:07,550 - model_building - DEBUG - Model saved to models/model.pkl
+2026-02-16 16:50:28,883 - model_building - DEBUG - Parameters retrieved from params.yaml
+2026-02-16 16:50:28,911 - model_building - DEBUG - Data loaded from ./data/processed/train.csv with shape (13903, 13)
+2026-02-16 16:50:28,913 - model_building - DEBUG - Initializing XGBRegressor model with parameters: {'n_estimators': 100, 'learning_rate': 0.1, 'max_depth': 6, 'subsample': 0.8, 'colsample_bytree': 0.8, 'random_state': 42}
+2026-02-16 16:50:28,914 - model_building - DEBUG - Model training started with 13903 samples
+2026-02-16 16:50:29,014 - model_building - DEBUG - Model training completed
+2026-02-16 16:50:29,017 - model_building - DEBUG - Model saved to models/model.pkl
+2026-02-16 16:53:04,851 - model_building - DEBUG - Parameters retrieved from params.yaml
+2026-02-16 16:53:04,877 - model_building - DEBUG - Data loaded from ./data/processed/train.csv with shape (13903, 13)
+2026-02-16 16:53:04,881 - model_building - DEBUG - Initializing XGBRegressor model with parameters: {'n_estimators': 100, 'learning_rate': 0.1, 'max_depth': 6, 'subsample': 0.8, 'colsample_bytree': 0.8, 'random_state': 42}
+2026-02-16 16:53:04,881 - model_building - DEBUG - Model training started with 13903 samples
+2026-02-16 16:53:05,038 - model_building - DEBUG - Model training completed
+2026-02-16 16:53:05,041 - model_building - DEBUG - Model saved to models/model.pkl
+2026-02-16 16:53:12,220 - model_building - INFO - Training data loaded from ./data/processed/train.csv
+2026-02-16 16:53:12,221 - model_building - DEBUG - Initializing XGBRegressor with params: {'n_estimators': 100, 'learning_rate': 0.1, 'max_depth': 6, 'subsample': 0.8, 'colsample_bytree': 0.8, 'random_state': 42}
+2026-02-16 16:53:12,351 - model_building - INFO - Model training successfully completed.
+2026-02-16 16:53:12,355 - model_building - INFO - Model saved to models/model.pkl
+2026-02-16 16:54:27,997 - model_building - INFO - Training data loaded from ./data/processed/train.csv
+2026-02-16 16:54:28,002 - model_building - DEBUG - Initializing XGBRegressor with params: {'n_estimators': 200, 'learning_rate': 0.1, 'max_depth': 6, 'subsample': 0.8, 'colsample_bytree': 0.8, 'random_state': 42}
+2026-02-16 16:54:28,203 - model_building - INFO - Model training successfully completed.
+2026-02-16 16:54:28,208 - model_building - INFO - Model saved to models/model.pkl
+2026-02-16 16:55:03,495 - model_building - INFO - Training data loaded from ./data/processed/train.csv
+2026-02-16 16:55:03,497 - model_building - DEBUG - Initializing XGBRegressor with params: {'n_estimators': 200, 'learning_rate': 0.1, 'max_depth': 6, 'subsample': 0.8, 'colsample_bytree': 0.8, 'random_state': 42}
+2026-02-16 16:55:03,705 - model_building - INFO - Model training successfully completed.
+2026-02-16 16:55:03,713 - model_building - INFO - Model saved to models/model.pkl
+2026-02-16 16:55:15,940 - model_building - INFO - Training data loaded from ./data/processed/train.csv
+2026-02-16 16:55:15,940 - model_building - DEBUG - Initializing XGBRegressor with params: {'n_estimators': 200, 'learning_rate': 0.1, 'max_depth': 6, 'subsample': 0.8, 'colsample_bytree': 0.7, 'random_state': 42}
+2026-02-16 16:55:16,185 - model_building - INFO - Model training successfully completed.
+2026-02-16 16:55:16,190 - model_building - INFO - Model saved to models/model.pkl
+2026-02-16 16:55:49,246 - model_building - INFO - Training data loaded from ./data/processed/train.csv
+2026-02-16 16:55:49,251 - model_building - DEBUG - Initializing XGBRegressor with params: {'n_estimators': 200, 'learning_rate': 0.1, 'max_depth': 6, 'subsample': 0.8, 'colsample_bytree': 0.7, 'random_state': 42}
+2026-02-16 16:55:49,482 - model_building - INFO - Model training successfully completed.
+2026-02-16 16:55:49,487 - model_building - INFO - Model saved to models/model.pkl
+2026-02-16 16:56:07,039 - model_building - INFO - Training data loaded from ./data/processed/train.csv
+2026-02-16 16:56:07,040 - model_building - DEBUG - Initializing XGBRegressor with params: {'n_estimators': 200, 'learning_rate': 0.1, 'max_depth': 6, 'subsample': 0.8, 'colsample_bytree': 0.5, 'random_state': 42}
+2026-02-16 16:56:07,242 - model_building - INFO - Model training successfully completed.
+2026-02-16 16:56:07,246 - model_building - INFO - Model saved to models/model.pkl
+2026-02-16 16:56:29,223 - model_building - INFO - Training data loaded from ./data/processed/train.csv
+2026-02-16 16:56:29,226 - model_building - DEBUG - Initializing XGBRegressor with params: {'n_estimators': 200, 'learning_rate': 0.1, 'max_depth': 6, 'subsample': 0.8, 'colsample_bytree': 0.7, 'random_state': 42}
+2026-02-16 16:56:29,430 - model_building - INFO - Model training successfully completed.
+2026-02-16 16:56:29,434 - model_building - INFO - Model saved to models/model.pkl
+2026-02-16 17:16:37,491 - model_building - INFO - Training data loaded from ./data/processed/train.csv
+2026-02-16 17:16:37,493 - model_building - DEBUG - Initializing XGBRegressor with params: {'n_estimators': 200, 'learning_rate': 0.1, 'max_depth': 6, 'subsample': 0.8, 'colsample_bytree': 0.7, 'random_state': 42}
+2026-02-16 17:16:37,682 - model_building - INFO - Model training successfully completed.
+2026-02-16 17:16:37,688 - model_building - INFO - Model saved to models/model.pkl
+2026-02-16 17:36:33,962 - model_building - DEBUG - Initializing XGBRegressor with params: {'n_estimators': 5, 'max_depth': 2, 'learning_rate': 0.1}
+2026-02-16 17:36:33,975 - model_building - INFO - Model training successfully completed.
+2026-02-16 17:50:30,907 - model_building - INFO - Training data loaded from ./data/processed/train.csv
+2026-02-16 17:50:30,908 - model_building - DEBUG - Initializing XGBRegressor with params: {'n_estimators': 200, 'learning_rate': 0.1, 'max_depth': 6, 'subsample': 0.8, 'colsample_bytree': 0.7, 'random_state': 42}
+2026-02-16 17:50:31,227 - model_building - INFO - Model training successfully completed.
+2026-02-16 17:50:31,235 - model_building - INFO - Model saved to models/model.pkl
+2026-02-16 17:58:40,140 - model_building - INFO - Training data loaded from ./data/processed/train.csv
+2026-02-16 17:58:40,140 - model_building - DEBUG - Initializing XGBRegressor with params: {'n_estimators': 200, 'learning_rate': 0.1, 'max_depth': 6, 'subsample': 0.8, 'colsample_bytree': 0.7, 'random_state': 42}
+2026-02-16 17:58:40,400 - model_building - INFO - Model training successfully completed.
+2026-02-16 17:58:40,408 - model_building - INFO - Model saved to models/model.pkl

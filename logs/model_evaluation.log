@@ -1,0 +1,69 @@
+2026-02-15 23:19:03,944 - model_evaluation - DEBUG - Parameters retrieved from params.yaml
+2026-02-15 23:19:04,943 - model_evaluation - DEBUG - Model loaded from ./models/model.pkl
+2026-02-15 23:19:04,954 - model_evaluation - DEBUG - Data loaded from ./data/processed/test.csv
+2026-02-15 23:19:04,962 - model_evaluation - ERROR - Error during model evaluation: local variable 'mean_absolute_error' referenced before assignment
+2026-02-15 23:19:04,962 - model_evaluation - ERROR - Failed to complete the model evaluation process: local variable 'mean_absolute_error' referenced before assignment
+2026-02-16 11:50:48,361 - model_evaluation - DEBUG - Parameters retrieved from params.yaml
+2026-02-16 11:50:49,411 - model_evaluation - DEBUG - Model loaded from ./models/model.pkl
+2026-02-16 11:50:49,429 - model_evaluation - DEBUG - Data loaded from ./data/processed/test.csv
+2026-02-16 11:50:49,443 - model_evaluation - ERROR - Error during model evaluation: local variable 'mean_absolute_error' referenced before assignment
+2026-02-16 11:50:49,443 - model_evaluation - ERROR - Failed to complete the model evaluation process: local variable 'mean_absolute_error' referenced before assignment
+2026-02-16 12:35:44,429 - model_evaluation - DEBUG - Parameters retrieved from params.yaml
+2026-02-16 12:35:46,231 - model_evaluation - DEBUG - Model loaded from ./models/model.pkl
+2026-02-16 12:35:46,264 - model_evaluation - DEBUG - Data loaded from ./data/processed/test.csv
+2026-02-16 12:35:46,283 - model_evaluation - ERROR - Error during model evaluation: local variable 'mean_absolute_error' referenced before assignment
+2026-02-16 12:35:46,283 - model_evaluation - ERROR - Failed to complete the model evaluation process: local variable 'mean_absolute_error' referenced before assignment
+2026-02-16 13:04:03,619 - model_evaluation - DEBUG - Parameters retrieved from params.yaml
+2026-02-16 13:04:04,647 - model_evaluation - DEBUG - Model loaded from ./models/model.pkl
+2026-02-16 13:04:04,660 - model_evaluation - DEBUG - Data loaded from ./data/processed/test.csv
+2026-02-16 13:04:04,668 - model_evaluation - ERROR - Error during model evaluation: local variable 'mean_absolute_error' referenced before assignment
+2026-02-16 13:04:04,669 - model_evaluation - ERROR - Failed to complete the model evaluation process: local variable 'mean_absolute_error' referenced before assignment
+2026-02-16 15:45:36,512 - model_evaluation - DEBUG - Parameters retrieved from params.yaml
+2026-02-16 15:45:37,524 - model_evaluation - DEBUG - Model loaded from ./models/model.pkl
+2026-02-16 15:45:37,536 - model_evaluation - DEBUG - Data loaded from ./data/processed/test.csv
+2026-02-16 15:45:37,545 - model_evaluation - ERROR - Error during model evaluation: local variable 'mean_absolute_error' referenced before assignment
+2026-02-16 15:45:37,545 - model_evaluation - ERROR - Failed to complete the model evaluation process: local variable 'mean_absolute_error' referenced before assignment
+2026-02-16 15:50:18,948 - model_evaluation - DEBUG - Model loaded from ./models/model.pkl
+2026-02-16 15:50:18,959 - model_evaluation - DEBUG - Data loaded from ./data/processed/test.csv
+2026-02-16 15:50:18,968 - model_evaluation - DEBUG - Model evaluation metrics calculated
+2026-02-16 15:50:18,969 - model_evaluation - DEBUG - Metrics saved to reports/metrics.json
+2026-02-16 16:53:58,444 - model_evaluation - INFO - Model loaded successfully from ./models/model.pkl
+2026-02-16 16:53:58,459 - model_evaluation - INFO - Test data loaded from ./data/processed/test.csv
+2026-02-16 16:53:58,477 - model_evaluation - INFO - Evaluation complete. MAE: 50.4659
+2026-02-16 16:53:58,478 - model_evaluation - INFO - Metrics saved to reports/metrics.json
+2026-02-16 16:54:31,797 - model_evaluation - INFO - Model loaded successfully from ./models/model.pkl
+2026-02-16 16:54:31,805 - model_evaluation - INFO - Test data loaded from ./data/processed/test.csv
+2026-02-16 16:54:31,819 - model_evaluation - INFO - Evaluation complete. MAE: 46.6584
+2026-02-16 16:54:31,819 - model_evaluation - INFO - Metrics saved to reports/metrics.json
+2026-02-16 16:55:07,054 - model_evaluation - INFO - Model loaded successfully from ./models/model.pkl
+2026-02-16 16:55:07,063 - model_evaluation - INFO - Test data loaded from ./data/processed/test.csv
+2026-02-16 16:55:07,077 - model_evaluation - INFO - Evaluation complete. MAE: 46.6584
+2026-02-16 16:55:07,077 - model_evaluation - INFO - Metrics saved to reports/metrics.json
+2026-02-16 16:55:19,681 - model_evaluation - INFO - Model loaded successfully from ./models/model.pkl
+2026-02-16 16:55:19,689 - model_evaluation - INFO - Test data loaded from ./data/processed/test.csv
+2026-02-16 16:55:19,697 - model_evaluation - INFO - Evaluation complete. MAE: 48.3842
+2026-02-16 16:55:19,697 - model_evaluation - INFO - Metrics saved to reports/metrics.json
+2026-02-16 16:55:53,115 - model_evaluation - INFO - Model loaded successfully from ./models/model.pkl
+2026-02-16 16:55:53,124 - model_evaluation - INFO - Test data loaded from ./data/processed/test.csv
+2026-02-16 16:55:53,136 - model_evaluation - INFO - Evaluation complete. MAE: 48.3842
+2026-02-16 16:55:53,137 - model_evaluation - INFO - Metrics saved to reports/metrics.json
+2026-02-16 16:56:03,707 - model_evaluation - INFO - Model loaded successfully from ./models/model.pkl
+2026-02-16 16:56:03,715 - model_evaluation - INFO - Test data loaded from ./data/processed/test.csv
+2026-02-16 16:56:03,727 - model_evaluation - INFO - Evaluation complete. MAE: 48.3842
+2026-02-16 16:56:03,728 - model_evaluation - INFO - Metrics saved to reports/metrics.json
+2026-02-16 16:56:10,357 - model_evaluation - INFO - Model loaded successfully from ./models/model.pkl
+2026-02-16 16:56:10,362 - model_evaluation - INFO - Test data loaded from ./data/processed/test.csv
+2026-02-16 16:56:10,368 - model_evaluation - INFO - Evaluation complete. MAE: 53.0836
+2026-02-16 16:56:10,369 - model_evaluation - INFO - Metrics saved to reports/metrics.json
+2026-02-16 16:56:33,324 - model_evaluation - INFO - Model loaded successfully from ./models/model.pkl
+2026-02-16 16:56:33,333 - model_evaluation - INFO - Test data loaded from ./data/processed/test.csv
+2026-02-16 16:56:33,347 - model_evaluation - INFO - Evaluation complete. MAE: 48.3842
+2026-02-16 16:56:33,347 - model_evaluation - INFO - Metrics saved to reports/metrics.json
+2026-02-16 17:50:31,242 - model_evaluation - INFO - Model loaded successfully from ./models/model.pkl
+2026-02-16 17:50:31,246 - model_evaluation - INFO - Test data loaded from ./data/processed/test.csv
+2026-02-16 17:50:31,252 - model_evaluation - INFO - Evaluation complete. MAE: 48.3842
+2026-02-16 17:50:31,252 - model_evaluation - INFO - Metrics saved to reports/metrics.json
+2026-02-16 17:58:40,415 - model_evaluation - INFO - Model loaded successfully from ./models/model.pkl
+2026-02-16 17:58:40,418 - model_evaluation - INFO - Test data loaded from ./data/processed/test.csv
+2026-02-16 17:58:40,423 - model_evaluation - INFO - Evaluation complete. MAE: 48.3842
+2026-02-16 17:58:40,423 - model_evaluation - INFO - Metrics saved to reports/metrics.json
