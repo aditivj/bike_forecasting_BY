@@ -63,3 +63,7 @@
 2026-02-16 17:50:31,246 - model_evaluation - INFO - Test data loaded from ./data/processed/test.csv
 2026-02-16 17:50:31,252 - model_evaluation - INFO - Evaluation complete. MAE: 48.3842
 2026-02-16 17:50:31,252 - model_evaluation - INFO - Metrics saved to reports/metrics.json
+2026-02-16 17:58:40,415 - model_evaluation - INFO - Model loaded successfully from ./models/model.pkl
+2026-02-16 17:58:40,418 - model_evaluation - INFO - Test data loaded from ./data/processed/test.csv
+2026-02-16 17:58:40,423 - model_evaluation - INFO - Evaluation complete. MAE: 48.3842
+2026-02-16 17:58:40,423 - model_evaluation - INFO - Metrics saved to reports/metrics.json

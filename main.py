@@ -13,13 +13,13 @@ def run_pipeline():
         logger.info("Starting Data Ingestion")
         ingest_data()
         
-        logger.info(">>> Starting Feature Engineering Stage")
+        logger.info("Starting Feature Engineering")
         engineer_features()
         
-        logger.info(">>> Starting Model Building Stage")
+        logger.info("Starting Model Building")
         build_model()
         
-        logger.info(">>> Starting Model Evaluation Stage")
+        logger.info("Starting Model Evaluation")
         evaluate_model()
         
         logger.info("PIPELINE EXECUTION COMPLETED SUCCESSFULLY")

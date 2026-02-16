@@ -26,3 +26,5 @@
 2026-02-16 16:59:24,560 - data_ingestion - INFO - Data saved to ./data/raw
 2026-02-16 17:50:30,547 - data_ingestion - INFO - Data loaded successfully from data/hour.csv
 2026-02-16 17:50:30,677 - data_ingestion - INFO - Data saved to ./data/raw
+2026-02-16 17:58:39,768 - data_ingestion - INFO - Data loaded successfully from data/hour.csv
+2026-02-16 17:58:39,892 - data_ingestion - INFO - Data saved to ./data/raw

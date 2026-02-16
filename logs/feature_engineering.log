@@ -38,3 +38,8 @@
 2026-02-16 17:50:30,698 - feature_engineering - DEBUG - Feature engineering complete. Features used: ['season', 'yr', 'mnth', 'hr', 'holiday', 'weekday', 'workingday', 'weathersit', 'temp', 'atemp', 'hum', 'windspeed']
 2026-02-16 17:50:30,824 - feature_engineering - INFO - Processed data saved to ./data/processed/train.csv
 2026-02-16 17:50:30,856 - feature_engineering - INFO - Processed data saved to ./data/processed/test.csv
+2026-02-16 17:58:39,907 - feature_engineering - INFO - Data loaded for engineering from ./data/raw/train.csv
+2026-02-16 17:58:39,911 - feature_engineering - INFO - Data loaded for engineering from ./data/raw/test.csv
+2026-02-16 17:58:39,915 - feature_engineering - DEBUG - Feature engineering complete. Features used: ['season', 'yr', 'mnth', 'hr', 'holiday', 'weekday', 'workingday', 'weathersit', 'temp', 'atemp', 'hum', 'windspeed']
+2026-02-16 17:58:40,039 - feature_engineering - INFO - Processed data saved to ./data/processed/train.csv
+2026-02-16 17:58:40,081 - feature_engineering - INFO - Processed data saved to ./data/processed/test.csv
