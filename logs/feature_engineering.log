@@ -21,3 +21,20 @@
 2026-02-15 22:34:45,191 - feature_engineering - DEBUG - Data Leaking Features dropped
 2026-02-15 22:34:45,317 - feature_engineering - DEBUG - Data saved to ./data/processed/train.csv
 2026-02-15 22:34:45,348 - feature_engineering - DEBUG - Data saved to ./data/processed/test.csv
+2026-02-16 16:48:58,260 - feature_engineering - INFO - Data loaded for engineering from ./data/raw/train.csv
+2026-02-16 16:48:58,265 - feature_engineering - INFO - Data loaded for engineering from ./data/raw/test.csv
+2026-02-16 16:48:58,276 - feature_engineering - DEBUG - Feature engineering complete. Features used: ['season', 'yr', 'mnth', 'hr', 'holiday', 'weekday', 'workingday', 'weathersit', 'temp', 'atemp', 'hum', 'windspeed']
+2026-02-16 16:48:58,408 - feature_engineering - INFO - Processed data saved to ./data/processed/train.csv
+2026-02-16 16:48:58,441 - feature_engineering - INFO - Processed data saved to ./data/processed/test.csv
+2026-02-16 16:59:40,887 - feature_engineering - INFO - Data loaded for engineering from ./data/raw/train.csv
+2026-02-16 16:59:40,893 - feature_engineering - INFO - Data loaded for engineering from ./data/raw/test.csv
+2026-02-16 16:59:40,902 - feature_engineering - DEBUG - Feature engineering complete. Features used: ['season', 'yr', 'mnth', 'hr', 'holiday', 'weekday', 'workingday', 'weathersit', 'temp', 'atemp', 'hum', 'windspeed']
+2026-02-16 16:59:41,028 - feature_engineering - INFO - Processed data saved to ./data/processed/train.csv
+2026-02-16 16:59:41,062 - feature_engineering - INFO - Processed data saved to ./data/processed/test.csv
+2026-02-16 17:36:33,959 - feature_engineering - DEBUG - Feature engineering complete. Features used: ['season', 'hr', 'temp']
+2026-02-16 17:36:33,961 - feature_engineering - DEBUG - Feature engineering complete. Features used: ['season', 'hr', 'temp']
+2026-02-16 17:50:30,691 - feature_engineering - INFO - Data loaded for engineering from ./data/raw/train.csv
+2026-02-16 17:50:30,694 - feature_engineering - INFO - Data loaded for engineering from ./data/raw/test.csv
+2026-02-16 17:50:30,698 - feature_engineering - DEBUG - Feature engineering complete. Features used: ['season', 'yr', 'mnth', 'hr', 'holiday', 'weekday', 'workingday', 'weathersit', 'temp', 'atemp', 'hum', 'windspeed']
+2026-02-16 17:50:30,824 - feature_engineering - INFO - Processed data saved to ./data/processed/train.csv
+2026-02-16 17:50:30,856 - feature_engineering - INFO - Processed data saved to ./data/processed/test.csv

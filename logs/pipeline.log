@@ -1,0 +1,5 @@
+2026-02-16 17:50:30,523 - pipeline_orchestrator - INFO - Starting Data Ingestion
+2026-02-16 17:50:30,677 - pipeline_orchestrator - INFO - >>> Starting Feature Engineering Stage
+2026-02-16 17:50:30,857 - pipeline_orchestrator - INFO - >>> Starting Model Building Stage
+2026-02-16 17:50:31,235 - pipeline_orchestrator - INFO - >>> Starting Model Evaluation Stage
+2026-02-16 17:50:31,252 - pipeline_orchestrator - INFO - PIPELINE EXECUTION COMPLETED SUCCESSFULLY

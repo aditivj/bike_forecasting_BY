@@ -1,143 +1,71 @@
 import os
-import numpy as np
 import pandas as pd
 import pickle
-import logging
-from sklearn.ensemble import RandomForestClassifier
 from xgboost import XGBRegressor
-import yaml
+from src.utils import setup_logger, load_params 
 
-# Ensure the "logs" directory exists
-log_dir = 'logs'
-os.makedirs(log_dir, exist_ok=True)
 
-# logging configuration
-logger = logging.getLogger('model_building')
-logger.setLevel('DEBUG')
-
-console_handler = logging.StreamHandler()
-console_handler.setLevel('DEBUG')
-
-log_file_path = os.path.join(log_dir, 'model_building.log')
-file_handler = logging.FileHandler(log_file_path)
-file_handler.setLevel('DEBUG')
-
-formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-console_handler.setFormatter(formatter)
-file_handler.setFormatter(formatter)
-
-logger.addHandler(console_handler)
-logger.addHandler(file_handler)
-
-def load_params(params_path: str) -> dict:
-    """Load parameters from a YAML file."""
-    try:
-        with open(params_path, 'r') as file:
-            params = yaml.safe_load(file)
-        logger.debug('Parameters retrieved from %s', params_path)
-        return params
-    except FileNotFoundError:
-        logger.error('File not found: %s', params_path)
-        raise
-    except yaml.YAMLError as e:
-        logger.error('YAML error: %s', e)
-        raise
-    except Exception as e:
-        logger.error('Unexpected error: %s', e)
-        raise
-
+logger = setup_logger('model_building', 'model_building.log')
 
 def load_data(file_path: str) -> pd.DataFrame:
-    """
-    Load data from a CSV file.
-    
-    :param file_path: Path to the CSV file
-    :return: Loaded DataFrame
-    """
+    """Load the processed training data."""
     try:
         df = pd.read_csv(file_path)
-        logger.debug('Data loaded from %s with shape %s', file_path, df.shape)
+        logger.info(f'Training data loaded from {file_path}')
         return df
-    except pd.errors.ParserError as e:
-        logger.error('Failed to parse the CSV file: %s', e)
-        raise
-    except FileNotFoundError as e:
-        logger.error('File not found: %s', e)
-        raise
     except Exception as e:
-        logger.error('Unexpected error occurred while loading the data: %s', e)
+        logger.error(f'Error loading training data: {e}')
         raise
 
-def train_model(X_train: np.ndarray, y_train: np.ndarray, params: dict) -> XGBRegressor:
+def train_model(X_train, y_train, model_params: dict) -> XGBRegressor:
     """
-    Train the XGBRegressor model.
-    
-    :param X_train: Training features
-    :param y_train: Training labels
-    :param params: Dictionary of hyperparameters
-    :return: Trained XGBRegressor
+    Initialize and train the XGBoost model
     """
     try:
-        if X_train.shape[0] != y_train.shape[0]:
-            raise ValueError("The number of samples in X_train and y_train must be the same.")
+        logger.debug(f'Initializing XGBRegressor with params: {model_params}')
         
-        logger.debug('Initializing XGBRegressor model with parameters: %s', params)
-        xgb = XGBRegressor(n_estimators=params['n_estimators'], 
-                        learning_rate = params['learning_rate'],
-                        max_depth = params['max_depth'],
-                        subsample = params['subsample'],
-                        colsample_bytree = params['colsample_bytree'],
-                        random_state=params['random_state'])
         
-        logger.debug('Model training started with %d samples', X_train.shape[0])
-        xgb.fit(X_train, y_train)
-        logger.debug('Model training completed')
+        model = XGBRegressor(**model_params)
         
-        return xgb
-    except ValueError as e:
-        logger.error('ValueError during model training: %s', e)
-        raise
+        model.fit(X_train, y_train)
+        logger.info('Model training successfully completed.')
+        return model
     except Exception as e:
-        logger.error('Error during model training: %s', e)
+        logger.error(f'Error during model training: {e}')
         raise
-
 
 def save_model(model, file_path: str) -> None:
-    """
-    Save the trained model to a file.
-    
-    :param model: Trained model object
-    :param file_path: Path to save the model file
-    """
+    """Save the trained model artifact for evaluation/production."""
     try:
-        # Ensure the directory exists
         os.makedirs(os.path.dirname(file_path), exist_ok=True)
-        
         with open(file_path, 'wb') as file:
             pickle.dump(model, file)
-        logger.debug('Model saved to %s', file_path)
-    except FileNotFoundError as e:
-        logger.error('File path not found: %s', e)
-        raise
+        logger.info(f'Model saved to {file_path}')
     except Exception as e:
-        logger.error('Error occurred while saving the model: %s', e)
+        logger.error(f'Error saving the model: {e}')
         raise
 
 def main():
     try:
-        params = load_params('params.yaml')['model_building']
+        
+        params = load_params('params.yaml')
+        model_config = params['model_building']
+        
+        # Load processed data 
         train_data = load_data('./data/processed/train.csv')
+        
+        # last column is target(cnt)
         X_train = train_data.iloc[:, :-1].values
         y_train = train_data.iloc[:, -1].values
 
-        xgb = train_model(X_train, y_train, params)
+        # model training
+        model = train_model(X_train, y_train, model_config)
         
-        model_save_path = 'models/model.pkl'
-        save_model(xgb, model_save_path)
-
+        # Save model for evaluation
+        save_model(model, 'models/model.pkl')
+        
     except Exception as e:
-        logger.error('Failed to complete the model building process: %s', e)
-        print(f"Error: {e}")
+        logger.critical(f'Model building pipeline failed: {e}')
 
 if __name__ == '__main__':
     main()

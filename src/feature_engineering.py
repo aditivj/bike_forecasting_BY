@@ -1,117 +1,81 @@
 import pandas as pd
 import os
-from sklearn.feature_extraction.text import TfidfVectorizer
-import logging
-import yaml
+from src.utils import setup_logger, load_params 
 
-# Ensure the "logs" directory exists
-log_dir = 'logs'
-os.makedirs(log_dir, exist_ok=True)
 
-# logging configuration
-logger = logging.getLogger('feature_engineering')
-logger.setLevel('DEBUG')
-
-console_handler = logging.StreamHandler()
-console_handler.setLevel('DEBUG')
-
-log_file_path = os.path.join(log_dir, 'feature_engineering.log')
-file_handler = logging.FileHandler(log_file_path)
-file_handler.setLevel('DEBUG')
-
-formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-console_handler.setFormatter(formatter)
-file_handler.setFormatter(formatter)
-
-logger.addHandler(console_handler)
-logger.addHandler(file_handler)
-
-def load_params(params_path: str) -> dict:
-    """Load parameters from a YAML file."""
-    try:
-        with open(params_path, 'r') as file:
-            params = yaml.safe_load(file)
-        logger.debug('Parameters retrieved from %s', params_path)
-        return params
-    except FileNotFoundError:
-        logger.error('File not found: %s', params_path)
-        raise
-    except yaml.YAMLError as e:
-        logger.error('YAML error: %s', e)
-        raise
-    except Exception as e:
-        logger.error('Unexpected error: %s', e)
-        raise
+logger = setup_logger('feature_engineering', 'feature_engineering.log')
 
 def load_data(file_path: str) -> pd.DataFrame:
-    """Load data from a CSV file."""
+    """Load intermediate data from the raw directory."""
     try:
         df = pd.read_csv(file_path)
-        df.fillna('', inplace=True)
-        logger.debug('Data loaded from %s', file_path)
+        logger.info(f'Data loaded for engineering from {file_path}')
         return df
-    except pd.errors.ParserError as e:
-        logger.error('Failed to parse the CSV file: %s', e)
-        raise
     except Exception as e:
-        logger.error('Unexpected error occurred while loading the data: %s', e)
+        logger.error(f'Error loading data: {e}')
         raise
 
-def feature_engineering(train_data: pd.DataFrame, test_data: pd.DataFrame) -> tuple:
-    """Drop columns that can cause data leakage"""
-    try:
-        params = load_params(params_path='params.yaml')
-        cols_to_delete = params['feature_engineering']['cols_to_delete']
-        features = params['feature_engineering']['features']
-        target = params['feature_engineering']['target']
-        train_data = train_data.drop(columns=cols_to_delete)
-        test_data = test_data.drop(columns = cols_to_delete)
+def feature_engineering(train_data: pd.DataFrame, test_data: pd.DataFrame, config: dict) -> tuple:
+    """
+    Apply transformations based on YAML configuration & define features/target
 
+    """
+    try:
+        
+        cols_to_delete = config['cols_to_delete']
+        features = config['features']
+        target = config['target']
+
+        #delete redundant information/data leaking columns
+        train_data = train_data.drop(columns=cols_to_delete)
+        test_data = test_data.drop(columns=cols_to_delete)
+
+       #Features & target
         X_train = train_data[features].values
         y_train = train_data[target].values
         X_test = test_data[features].values
         y_test = test_data[target].values
 
-        train_df = pd.DataFrame(X_train)
-        train_df['count'] = y_train
+        
+        train_df = pd.DataFrame(X_train, columns=features)
+        train_df[target] = y_train
+        test_df = pd.DataFrame(X_test, columns=features)
+        test_df[target] = y_test
 
-        test_df = pd.DataFrame(X_test)
-        test_df['count'] = y_test
-
-        logger.debug('Data Leaking Features dropped')
+        logger.debug(f'Feature engineering complete. Features used: {features}')
         return train_df, test_df
     except Exception as e:
-        logger.error('Error during Feature Engineering: %s', e)
+        logger.error(f'Error during Feature Engineering: {e}')
         raise
 
 def save_data(df: pd.DataFrame, file_path: str) -> None:
-    """Save the dataframe to a CSV file."""
+    """Save processed data to the processed directory."""
     try:
         os.makedirs(os.path.dirname(file_path), exist_ok=True)
         df.to_csv(file_path, index=False)
-        logger.debug('Data saved to %s', file_path)
+        logger.info(f'Processed data saved to {file_path}')
     except Exception as e:
-        logger.error('Unexpected error occurred while saving the data: %s', e)
+        logger.error(f'Error saving processed data: {e}')
         raise
 
 def main():
     try:
-        # params = load_params(params_path='params.yaml')
-        # cols_to_delete = params['feature_engineering']['cols_to_delete']
-        # features = params['feature_engineering']['features']
-        # target = params['feature_engineering']['target']
+       
+        params = load_params('params.yaml')
+        config = params['feature_engineering']
         
-
+       
         train_data = load_data('./data/raw/train.csv')
         test_data = load_data('./data/raw/test.csv')
 
-        train_df, test_df = feature_engineering(train_data, test_data)
+        
+        train_df, test_df = feature_engineering(train_data, test_data, config)
 
-        save_data(train_df, os.path.join("./data", "processed", "train.csv"))
-        save_data(test_df, os.path.join("./data", "processed", "test.csv"))
+        save_data(train_df, './data/processed/train.csv')
+        save_data(test_df, './data/processed/test.csv')
+        
     except Exception as e:
-        logger.error('Failed to complete the feature engineering process: %s', e)
-        print(f"Error: {e}")
+        logger.error(f'Feature engineering pipeline failed: {e}')
 
 if __name__ == '__main__':
     main()
